@@ -7,7 +7,6 @@ void main() {
 
 const navy = Color(0xFF172B4D);
 const gold = Color(0xFFFFB547);
-const background = Color(0xFFF5F6F8);
 
 class ShoppingLibya extends StatelessWidget {
   const ShoppingLibya({super.key});
@@ -19,8 +18,7 @@ class ShoppingLibya extends StatelessWidget {
       title: 'SHOPPING LIBYA',
       theme: ThemeData(
         primaryColor: navy,
-        scaffoldBackgroundColor: background,
-        fontFamily: 'Arial',
+        scaffoldBackgroundColor: const Color(0xFFF5F6F8),
         colorScheme: ColorScheme.fromSeed(seedColor: navy),
       ),
       home: const HomePage(),
@@ -28,24 +26,8 @@ class ShoppingLibya extends StatelessWidget {
   }
 }
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
-
-  @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  int selectedIndex = 0;
-
-  final categories = [
-    {'name': 'المتاجر', 'icon': Icons.store},
-    {'name': 'المطاعم', 'icon': Icons.restaurant},
-    {'name': 'الإلكترونيات', 'icon': Icons.devices},
-    {'name': 'الأزياء', 'icon': Icons.checkroom},
-    {'name': 'المنزل', 'icon': Icons.home},
-    {'name': 'التوصيل', 'icon': Icons.delivery_dining},
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +36,6 @@ class _HomePageState extends State<HomePage> {
       child: Scaffold(
         appBar: AppBar(
           backgroundColor: navy,
-          foregroundColor: Colors.white,
           title: const Text(
             'SHOPPING LIBYA',
             style: TextStyle(
@@ -64,121 +45,86 @@ class _HomePageState extends State<HomePage> {
           ),
           centerTitle: true,
         ),
-        body: SingleChildScrollView(
+        body: ListView(
           padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              TextField(
-                decoration: InputDecoration(
-                  hintText: 'ابحث عن منتج أو متجر أو مطعم',
-                  prefixIcon: const Icon(Icons.search),
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: BorderSide.none,
+          children: [
+            TextField(
+              decoration: InputDecoration(
+                hintText: 'ابحث عن منتج أو متجر أو مطعم',
+                prefixIcon: const Icon(Icons.search),
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: navy,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('أهلاً بك في',
+                      style: TextStyle(color: Colors.white)),
+                  SizedBox(height: 8),
+                  Text(
+                    'SHOPPING LIBYA',
+                    style: TextStyle(
+                      color: gold,
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
+                  SizedBox(height: 8),
+                  Text(
+                    'كل احتياجاتك في مكان واحد',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ],
               ),
-              const SizedBox(height: 20),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(22),
-                decoration: BoxDecoration(
-                  color: navy,
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: const Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'أهلاً بك في',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                    SizedBox(height: 8),
-                    Text(
-                      'SHOPPING LIBYA',
-                      style: TextStyle(
-                        color: gold,
-                        fontSize: 25,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    SizedBox(height: 8),
-                    Text(
-                      'كل احتياجاتك في مكان واحد',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ],
-                ),
+            ),
+            const SizedBox(height: 24),
+            const Text(
+              'الأقسام الرئيسية',
+              style: TextStyle(
+                fontSize: 21,
+                fontWeight: FontWeight.bold,
               ),
-              const SizedBox(height: 24),
-              const Text(
-                'الأقسام الرئيسية',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 14),
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: categories.length,
-                gridDelegate:
-                    const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
-                  childAspectRatio: 0.95,
-                ),
-                itemBuilder: (context, index) {
-                  return Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          categories[index]['icon'] as IconData,
-                          color: navy,
-                          size: 34,
-                        ),
-                        const SizedBox(height: 9),
-                        Text(
-                          categories[index]['name'] as String,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-              const SizedBox(height: 24),
-              const Text(
+            ),
+            const SizedBox(height: 15),
+            GridView.count(
+              crossAxisCount: 2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              children: const [
+                CategoryCard('المتاجر', Icons.store),
+                CategoryCard('المطاعم', Icons.restaurant),
+                CategoryCard('الإلكترونيات', Icons.devices),
+                CategoryCard('الأزياء', Icons.checkroom),
+                CategoryCard('المنزل', Icons.home),
+                CategoryCard('التوصيل', Icons.delivery_dining),
+              ],
+            ),
+            const SizedBox(height: 20),
+            const Center(
+              child: Text(
                 'تسوق بسهولة واطلب توصيلك',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontWeight: FontWeight.bold),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
         bottomNavigationBar: BottomNavigationBar(
-          currentIndex: selectedIndex,
-          onTap: (index) {
-            setState(() {
-              selectedIndex = index;
-            });
-          },
+          type: BottomNavigationBarType.fixed,
           selectedItemColor: navy,
-          unselectedItemColor: Colors.grey,
           items: const [
             BottomNavigationBarItem(
               icon: Icon(Icons.home),
@@ -198,6 +144,34 @@ class _HomePageState extends State<HomePage> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class CategoryCard extends StatelessWidget {
+  final String name;
+  final IconData icon;
+
+  const CategoryCard(this.name, this.icon, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(15),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, color: navy, size: 38),
+          const SizedBox(height: 10),
+          Text(
+            name,
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+        ],
       ),
     );
   }
