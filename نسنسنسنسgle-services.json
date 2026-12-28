@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "682480470342",
+    "project_id": "shopping-libya",
+    "storage_bucket": "shopping-libya.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:682480470342:android:e98aca79ddb4254e817d47",
+        "android_client_info": {
+          "package_name": "com.example.shopping_libya"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB7bTjHzGxWsIVWzpDuC7Zuj_7pldUKsPc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
