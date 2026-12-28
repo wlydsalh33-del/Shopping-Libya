@@ -1,0 +1,45 @@
+
+name: Build Shopping APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'shopping_libya_mvp.zip'
+      - '.github/workflows/build-apk.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Extract Shopping
+        run: |
+          mkdir app
+          unzip shopping_libya_mvp.zip -d app
+          PROJECT_DIR="$(dirname "$(find app -name pubspec.yaml -print -quit)")"
+          if [ "$PROJECT_DIR" = "app" ] || [ ! -f "$PROJECT_DIR/pubspec.yaml" ]; then
+            echo "Flutter project not found"
+            exit 1
+          fi
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+      - name: Build APK
+        run: |
+          cd "$PROJECT_DIR"
+          flutter pub get
+          flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shopping-Android-APK
+          path: ${{ env.PROJECT_DIR }}/build/app/outputs/flutter-apk/app-release.apk
