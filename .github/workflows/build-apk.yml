@@ -1,52 +1,38 @@
-
-name: Build Shopping APK
+name: Build Shopping Libya APK
 
 on:
   workflow_dispatch:
   push:
-    paths:
-      - 'shopping_libya_mvp.zip'
-      - '.github/workflows/build-apk.yml'
+    branches: [main, master]
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-
-      - name: Extract source
+          cache: true
+      - name: Create Android platform if missing
         run: |
-          mkdir source
-          unzip shopping_libya_mvp.zip -d source
-          SOURCE_DIR="$(dirname "$(find source -name pubspec.yaml -print -quit)")"
-          test -f "$SOURCE_DIR/lib/main.dart"
-          echo "SOURCE_DIR=$SOURCE_DIR" >> "$GITHUB_ENV"
-
-      - name: Create Android project
-        run: |
-          flutter create --platforms=android --project-name shopping_libya build_app
-          cp "$SOURCE_DIR/pubspec.yaml" build_app/pubspec.yaml
-          rm -rf build_app/lib
-          cp -R "$SOURCE_DIR/lib" build_app/lib
-          if [ -d "$SOURCE_DIR/assets" ]; then
-            cp -R "$SOURCE_DIR/assets" build_app/assets
+          if [ ! -d android ]; then
+            flutter create --platforms=android --project-name shopping_libya .
           fi
-
-      - name: Build APK
-        run: |
-          cd build_app
-          flutter pub get
-          flutter build apk --release
-
+      - name: Install packages
+        run: flutter pub get
+      - name: Analyze
+        run: flutter analyze
+      - name: Build release APK
+        run: flutter build apk --release
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Shopping-Android-APK
-          path: build_app/build/app/outputs/flutter-apk/app-release.apk
+          name: SHOPPING-LIBYA-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
