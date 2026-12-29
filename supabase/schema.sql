@@ -126,3 +126,48 @@ using (exists (
 
 -- Admin approval and courier assignment must be performed by secure server-side
 -- functions after the owner account is established. Never grant admin role from the client.
+
+
+-- Create a safe customer profile automatically after email signup.
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer set search_path = ''
+as $$
+begin
+  insert into public.profiles (id, full_name, phone, account_type, approval_status)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data ->> 'full_name', ''),
+    coalesce(new.raw_user_meta_data ->> 'phone', ''),
+    'customer',
+    'approved'
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+after insert on auth.users
+for each row execute procedure public.handle_new_user();
+
+-- Prevent users from promoting themselves or approving their own accounts.
+create or replace function public.protect_profile_privileges()
+returns trigger
+language plpgsql
+as $$
+begin
+  if new.account_type is distinct from old.account_type
+     or new.approval_status is distinct from old.approval_status then
+    raise exception 'Account role and approval are controlled by the app owner';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists protect_profile_privileges_trigger on public.profiles;
+create trigger protect_profile_privileges_trigger
+before update on public.profiles
+for each row execute procedure public.protect_profile_privileges();
