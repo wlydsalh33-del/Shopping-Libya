@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'backend/backend_config.dart';
 
-void main() => runApp(const ShoppingLibya());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await BackendConfig.initialize();
+  runApp(const ShoppingLibya());
+}
 
 const navy = Color(0xFF172B4D);
 const gold = Color(0xFFFFB547);
